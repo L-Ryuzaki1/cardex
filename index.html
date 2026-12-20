@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>CarDex: German Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="title-block">
+      <h1>CarDex <span class="progress-pill" id="progressCounter">0 / 0</span></h1>
+    </div>
+    <div class="backup-actions">
+      <button class="btn-small" onclick="exportProgress()">Экспорт JSON</button>
+      <button class="btn-small" onclick="document.getElementById('importFile').click()">Импорт</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProgress(event)" />
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="search-row">
+      <input type="search" id="searchInput" placeholder="Поиск по модели, кузову (G80, W223, GT3)..." oninput="render()" />
+      <div class="filter-group" id="statusFilters">
+        <button class="chip active" data-status="all" onclick="setStatus('all', this)">Все</button>
+        <button class="chip" data-status="spotted" onclick="setStatus('spotted', this)">Пойманные</button>
+        <button class="chip" data-status="unspotted" onclick="setStatus('unspotted', this)">Осталось</button>
+      </div>
+    </div>
+
+    <div class="filter-group" id="brandFilters">
+      <button class="chip active" data-brand="all" onclick="setBrand('all', this)">Все марки</button>
+      <button class="chip" data-brand="BMW" onclick="setBrand('BMW', this)">BMW</button>
+      <button class="chip" data-brand="Mercedes-Benz" onclick="setBrand('Mercedes-Benz', this)">Mercedes-Benz</button>
+      <button class="chip" data-brand="Porsche" onclick="setBrand('Porsche', this)">Porsche</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="grid" id="carGrid"></div>
+  <div class="empty-state" id="emptyState" style="display:none;">По твоему запросу машин не найдено.</div>
+</main>
+<div id="carModal" class="modal-backdrop" onclick="if(event.target === this) closeModal()">
+  <div class="modal-card" id="modalContent"></div>
+</div>
+
+
+<!-- Инициализация общей базы -->
+<script>
+  window.CARS_DB = [];
+</script>
+
+<!-- Подключение отдельных файлов по маркам -->
+<script src="data/bmw.js"></script>
+<script src="data/mercedes.js"></script>
+<script src="data/porsche.js"></script>
+
+<!-- Подключение ядра приложения -->
+<script src="app.js"></script>
+
+</body>
+</html>
+
